@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA8 - Lichter auf einer Kreisbahn mit Toon-Shading</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>EA8 - Lichter auf einer Kreisbahn</h1>
+</header>
+
+<main class="container">
+
+    <section class="panel">
+
+        <h2>Dynamische Beleuchtung mit Toon-Shading</h2>
+
+        <div class="buttons">
+
+            <button onclick="moveLights()">
+                Lichter bewegen (L)
+            </button>
+
+            <button onclick="toggleToon()">
+                Toon-Shading wechseln (T)
+            </button>
+
+        </div>
+
+        <p id="toonInfo" class="center">
+            Toon-Shading: Aus
+        </p>
+
+        <div class="animation-area">
+            <canvas id="canvas" width="700" height="550"></canvas>
+        </div>
+
+        <p id="lightInfo" class="center"></p>
+
+        <p class="center">
+            Die gelbe und blaue Kugel markieren die Lichtpositionen
+        </p>
+
+    </section>
+
+    <section class="panel dokumentation">
+
+        <h2>Dokumentation</h2>
+
+        <h3>Bedienung</h3>
+
+        <p>
+            Mit der Taste <strong>L</strong> oder dem Button
+            „Lichter bewegen (L)“ bewegen sich beide Lichtquellen
+            gleichzeitig um 15 Grad auf ihrer Kreisbahn weiter.
+            Die Umschalttaste hat keinen Einfluss auf die Richtung.
+        </p>
+
+        <p>
+            Mit der Taste <strong>T</strong> oder dem Button
+            „Toon-Shading wechseln (T)“ wird das Toon-Shading
+            ein- und ausgeschaltet.
+        </p>
+
+        <h3>Technische Umsetzung</h3>
+
+        <p>
+            Die Anwendung verwendet HTML, CSS, JavaScript und WebGL.
+            Die Szene orientiert sich an BEL-03 und besteht aus
+            zwei Kugeln, einem Torus und einer hellgrauen Ebene.
+        </p>
+
+        <p>
+            Die Beleuchtung erfolgt nach dem Phong-Beleuchtungsmodell
+            mit ambienten, diffusen und spekularen Lichtanteilen.
+            Die Materialien besitzen die Koeffizienten
+            <code>ka</code>, <code>kd</code>, <code>ks</code>
+            und den Glanzexponenten <code>ke</code>.
+            Die Ebene besitzt keinen spekularen Anteil.
+        </p>
+
+        <p>
+            Die Positionen der beiden weißen Lichtquellen werden
+            mit Sinus und Kosinus berechnet. Ihre Winkel sind um
+            180 Grad versetzt. Die Lichtquellen bewegen sich im
+            Weltkoordinatensystem unabhängig von der Kamera.
+        </p>
+
+        <p>
+            Die Erweiterung Toon-Shading wurde im Fragment-Shader
+            umgesetzt. Die Helligkeit wird in vier feste Stufen
+            eingeteilt. Dadurch entstehen klar abgegrenzte
+            Farbflächen, wobei die Grundfarben erhalten bleiben.
+        </p>
+
+        <h3>Quellen</h3>
+
+        <p>
+            Grundlagen zur Beleuchtung:
+            <a href="https://webglfundamentals.org/"
+               target="_blank" rel="noopener noreferrer">
+                WebGL Fundamentals
+            </a>.
+        </p>
+
+        <p>
+            Orientierung zum Toon-Shading:
+            <a href="https://webglsamples.org/toon-shading/toon-shading.html"
+               target="_blank" rel="noopener noreferrer">
+                WebGL Toon-Shading-Demo
+            </a>.
+        </p>
+
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
